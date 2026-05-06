@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yaguar Tigre | Compra online con retiro en sucursal</title>
+  <meta name="description" content="Armá tu pedido online en Mayorista Yaguar Tigre, accedé a ofertas de la sucursal y retiralo luego de confirmar stock y total final." />
+  <style>
+    :root{--red:#e30613;--red2:#bd000a;--yellow:#ffdf00;--black:#202124;--ink:#252525;--muted:#6b7280;--bg:#f3f4f6;--card:#fff;--line:#e5e7eb;--green:#14a44d;--radius:22px;--shadow:0 14px 34px rgba(0,0,0,.10);--max:1180px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(100%,var(--max));margin:auto;padding:0 16px}
+    .mini{font-size:12px;color:var(--muted)}
+
+    .topbar{background:#111;color:#fff;font-size:12px}
+    .topbar .container{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 16px}
+    .topbar strong{color:var(--yellow)}
+    .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.12);white-space:nowrap}
+    .tag.yellow{background:var(--yellow);color:#111;font-weight:950}
+    .tag.green{background:#e8fff1;color:#087538;border:1px solid #b7efcb}
+
+    header{position:sticky;top:0;z-index:70;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.08)}
+    .head{display:grid;grid-template-columns:1fr auto;grid-template-areas:'logo actions' 'search search';align-items:center;gap:10px;padding:10px 16px}
+    .logo{grid-area:logo}
+    .logo-mark{background:var(--yellow);border:2px solid #111;padding:5px 9px;transform:skew(-8deg);display:inline-block;color:#111;font-weight:1000;letter-spacing:-1px;font-size:15px}
+    .logo small{display:block;font-size:9px;line-height:1;color:#111}
+    .search{grid-area:search;display:flex;background:#f6f7f9;border:2px solid transparent;border-radius:999px;overflow:hidden;min-width:0}
+    .search:focus-within{border-color:var(--yellow);background:#fff}
+    .search input{border:0;background:transparent;padding:12px 14px;width:100%;outline:0;min-width:0}
+    .search button{border:0;background:var(--red);color:#fff;font-weight:950;padding:0 16px;flex:0 0 auto}
+    .actions{grid-area:actions;display:flex;gap:8px;align-items:center}
+    .btn{border:0;border-radius:999px;padding:12px 16px;font-weight:950;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+    .btn-red{background:var(--red);color:#fff}
+    .btn-dark{background:#111;color:#fff}
+    .btn-yellow{background:var(--yellow);color:#111;border:2px solid #111}
+    .btn-white{background:#fff;color:#111;border:1px solid var(--line)}
+    .btn-green{background:var(--green);color:#fff}
+    .cart-btn{position:relative;padding-inline:14px}
+    .cart-count{position:absolute;right:-4px;top:-5px;background:#111;color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;border:2px solid #fff}
+
+    nav{border-top:1px solid var(--line)}
+    .nav{display:flex;gap:8px;padding:8px 16px}
+    .desktop-nav{display:none}
+    .desktop-nav a,.mobile-nav-link{white-space:nowrap;background:#f7f7f7;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:850;flex:0 0 auto}
+    .desktop-nav a.active,.mobile-nav-link.active{background:var(--red);color:#fff}
+    .mobile-nav{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:8px 16px}
+    .mobile-menu-btn{height:40px;min-width:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:20px;font-weight:900}
+    .mobile-menu-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;padding:16px;align-items:flex-start;justify-content:flex-end}
+    .mobile-menu-overlay.open{display:flex}
+    .mobile-menu-panel{background:#fff;border-radius:22px;width:min(100%,340px);box-shadow:var(--shadow);overflow:hidden}
+    .mobile-menu-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+    .mobile-menu-links{display:grid;padding:10px}
+    .mobile-menu-links a{padding:14px 12px;border-radius:14px;font-weight:850}
+    .mobile-menu-links a:hover{background:#f7f7f7}
+
+    .top-progress{border-top:1px solid var(--line);background:#fff7c2}
+    .top-progress .container{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding-top:9px;padding-bottom:10px}
+    .bar{height:8px;background:#fff;border-radius:999px;overflow:hidden;margin-top:6px}
+    .bar i{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--red),#ff8a00);transition:width .25s}
+    .progress-copy{font-size:13px}
+    .progress-copy b{display:block}
+    .progress-copy span{color:#4b5563}
+    .progress-cta{width:100%;padding:10px 14px;font-size:14px}
+
+    .hero{background:linear-gradient(180deg,var(--yellow) 0 56%,var(--red) 56%);padding:14px 0 18px}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+    .hero-copy{background:rgba(255,255,255,.90);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex;background:#111;color:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:950}
+    .hero h1{font-size:34px;line-height:.96;margin:10px 0 8px;letter-spacing:-1.3px}
+    .hero p{font-size:16px;line-height:1.35;margin:0 0 14px}
+    .hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+    .hero-note{font-size:13px;color:#4b5563;font-weight:800;text-align:center}
+    .promise{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+    .promise div{background:#fff;border-radius:15px;padding:11px;border:1px solid rgba(0,0,0,.07)}
+    .promise b{display:block}
+    .hero-panel{background:#fff;border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+    .panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+    .panel-title h2{font-size:18px;margin:0}
+    .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .offer-card{position:relative;background:#fbfbfb;border:1px solid var(--line);border-radius:18px;padding:12px}
+    .offer-card .emoji{height:58px;display:grid;place-items:center;font-size:35px;background:#fff;border-radius:14px;margin-bottom:7px}
+    .offer-card b{display:block;font-size:14px;min-height:34px}
+    .price{font-size:22px;color:var(--red);font-weight:1000}
+    .old{text-decoration:line-through;color:#9ca3af;font-size:12px}
+    .badge{display:inline-flex;background:var(--red);color:#fff;border-radius:999px;padding:5px 8px;font-size:12px;font-weight:950}
+    .badge.top{position:absolute;right:9px;top:9px}
+
+    .section{padding:28px 0}
+    .section h2{text-align:center;font-size:27px;line-height:1.08;margin:0 0 8px}
+    .sub{text-align:center;color:var(--muted);margin:0 auto 18px;max-width:780px}
+    .info-strip{background:#fff;border-radius:22px;padding:14px;display:grid;grid-template-columns:1fr;gap:12px;box-shadow:0 1px 0 var(--line)}
+    .info-strip div{border:1px solid var(--line);border-radius:18px;padding:15px}
+    .info-strip h3{margin:0 0 6px;font-size:17px}
+    .branch-offers,.products,.categories{display:grid;grid-template-columns:1fr;gap:14px}
+    .catalog-card{background:#111;color:#fff;border-radius:24px;padding:20px;display:grid;align-content:center;gap:12px}
+    .catalog-card h3{font-size:24px;margin:0}
+    .catalog-card p{color:#d1d5db;margin:0}
+    .offer-tile,.product,.cat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;position:relative;box-shadow:0 1px 0 var(--line)}
+    .offer-tile .img,.product .img{height:120px;border-radius:17px;background:linear-gradient(135deg,#fff,#f1f1f1);display:grid;place-items:center;font-size:46px;margin-bottom:9px}
+    .offer-tile h3,.product h3{font-size:15px;margin:8px 0;min-height:38px}
+    .toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+    .toolbar input,.toolbar select{border:1px solid var(--line);border-radius:999px;padding:12px 15px;background:#fff;min-width:0;width:100%}
+    .product-meta{display:flex;justify-content:space-between;gap:8px}
+    .qty{display:flex;align-items:center;gap:8px;margin:11px 0}
+    .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:950}
+    .add{width:100%;border:0;border-radius:14px;background:#111;color:#fff;padding:12px;font-weight:950;min-height:44px}
+    .stock-note{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:12px;padding:7px 8px;font-size:12px;font-weight:800;margin-top:8px}
+    .cat{text-align:center;font-weight:950;transition:.15s}
+    .cat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .cat span{display:block;font-size:36px;margin-bottom:6px}
+
+    .flow{display:grid;grid-template-columns:1fr;gap:16px}
+    .flow-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+    .check-list{display:grid;gap:12px}
+    .check-list div{display:flex;gap:12px;background:#f9fafb;border:1px solid var(--line);border-radius:16px;padding:13px}
+    .check-list b{display:block}
+    .faq{max-width:900px;margin:auto}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:18px;margin:10px 0;padding:16px}
+    .faq summary{cursor:pointer}
+    .whatsapp-strip{background:#0f8f47;color:#fff;border-radius:26px;padding:22px;display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+    .whatsapp-strip h2{text-align:left;margin:0}
+    .whatsapp-strip p{color:#e9fff2;margin:6px 0 0}
+    .whatsapp-strip .btn{width:100%}
+    .whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:95;background:#14a44d;color:#fff;border:0;border-radius:999px;padding:14px 18px;min-height:48px;box-shadow:0 14px 34px rgba(0,0,0,.18);font-weight:950;display:inline-flex;align-items:center;gap:8px}
+    .footer{background:#fff;margin-top:0;padding:28px 0 88px;color:#555}
+
+    .drawer{position:fixed;right:-110vw;top:0;width:100%;max-width:100%;height:100vh;background:#fff;z-index:100;box-shadow:-18px 0 40px rgba(0,0,0,.18);transition:.25s;display:flex;flex-direction:column}
+    .drawer.open{right:0}
+    .drawer-head{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .drawer-body{padding:16px;overflow:auto;flex:1}
+    .drawer-foot{border-top:1px solid var(--line);padding:16px}
+    .line-item{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid #f1f1f1;padding:10px 0}
+    .summary-box{background:#f9fafb;border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+    .x{background:#f3f4f6;border:0;border-radius:50%;width:36px;height:36px}
+    .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#111;color:#fff;padding:13px 18px;border-radius:999px;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:900;max-width:92vw;text-align:center}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:110;align-items:center;justify-content:center;padding:16px}
+    .modal.open{display:flex}
+    .modal-card{background:#fff;border-radius:24px;padding:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto}
+    .form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .field{display:grid;gap:6px}
+    .field label{font-weight:900;font-size:13px}
+    .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:14px;padding:12px}
+    .full{grid-column:1/-1}
+
+    .lead-modal{align-items:center;justify-content:center}
+    .lead-modal .modal-card{max-width:430px;width:calc(100% - 32px);padding:22px;border-radius:24px;background:#fff;box-shadow:0 22px 60px rgba(0,0,0,.25);position:relative;overflow:visible}
+    .lead-head{padding:0;margin:0 0 12px;background:transparent;position:static}
+    .lead-head h2{margin:0;font-size:25px;line-height:1.08;letter-spacing:-.5px;text-align:left}
+    .lead-close{position:absolute;right:12px;top:12px}
+    .lead-body{padding:0}
+    .lead-body p{margin:0 0 14px;color:#4b5563;line-height:1.35}
+    .lead-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+    .lead-actions input{border:1px solid var(--line);border-radius:999px;padding:13px 15px;min-width:0;width:100%}
+    .lead-skip{width:100%;margin-top:10px;padding:10px 14px}
+    .mobile-only{display:inline-flex}
+
+    @media (min-width:640px){
+      .container{padding:0 20px}
+      .topbar .container{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+      .branch-offers,.products{grid-template-columns:repeat(2,1fr)}
+      .categories{grid-template-columns:repeat(2,1fr)}
+      .form-grid{grid-template-columns:1fr 1fr}
+      .offer-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-actions{align-items:flex-start}
+      .hero-actions .btn{width:auto}
+      .hero-note{text-align:left}
+      .progress-cta,.whatsapp-strip .btn{width:auto}
+      .top-progress .container{grid-template-columns:1fr auto}
+      .lead-actions{grid-template-columns:1fr}
+    }
+
+    @media (min-width:860px){
+      .head{grid-template-columns:145px 1fr auto;grid-template-areas:'logo search actions';gap:14px;padding:11px 20px}
+      .desktop-nav{display:flex;overflow:auto;scrollbar-width:none;gap:9px;padding-top:10px;padding-bottom:10px}
+      .desktop-nav::-webkit-scrollbar{display:none}
+      .desktop-nav a{padding:10px 15px;font-size:14px}
+      .mobile-nav{display:none}
+      .whatsapp-float{right:20px;bottom:20px}
+      .search{grid-area:search}
+      .hero{background:linear-gradient(135deg,var(--yellow) 0 51%,var(--red) 51%);padding:18px 0}
+      .hero-grid{grid-template-columns:1.04fr .96fr;gap:18px;align-items:center}
+      .hero-copy{padding:22px}
+      .hero h1{font-size:clamp(31px,4.5vw,54px)}
+      .hero-actions{flex-direction:row;align-items:center;flex-wrap:wrap}
+      .promise{grid-template-columns:repeat(3,1fr)}
+      .info-strip{grid-template-columns:repeat(4,1fr)}
+      .branch-offers,.products,.categories{grid-template-columns:repeat(4,1fr)}
+      .toolbar{grid-template-columns:1fr auto auto;gap:12px}
+      .toolbar select{width:auto}
+      .flow{grid-template-columns:1fr 1fr;gap:18px}
+      .whatsapp-strip{grid-template-columns:1fr auto;gap:16px;padding:24px}
+      .drawer{width:410px;max-width:92vw;right:-430px}
+      .modal-card{padding:22px;border-radius:26px}
+      .mobile-only{display:none}
+    }
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>📍 Experiencia piloto para <strong>Yaguar Tigre</strong></span><span class="tag yellow">Pedido mínimo consumidor final: $80.000</span><span class="tag">Solo retiro en sucursal</span></div></div>
+  <header>
+    <div class="container head">
+      <a class="logo" href="#"><span class="logo-mark"><small>MAYORISTA</small>YAGUAR</span></a>
+      <form class="search" onsubmit="event.preventDefault(); applySearch()"><input id="search" aria-label="Buscar" placeholder="Buscar productos: arroz, limpieza, gaseosas, pañales…"><button>Buscar</button></form>
+      <div class="actions"><button class="btn btn-green" onclick="openWhatsApp()">WhatsApp</button><button class="btn btn-yellow cart-btn" onclick="toggleDrawer(true)">🛒 Pedido <span id="cartCount" class="cart-count">0</span></button></div>
+    </div>
+    <nav>
+      <div class="container nav desktop-nav"><a class="active" href="#inicio">Inicio Tigre</a><a href="#ofertas-sucursal">Ofertas</a><a href="#productos">Productos</a><a href="#categorias-destacadas">Categorías</a><a href="#como-funciona">Cómo funciona</a><a href="#faq">FAQ</a></div>
+      <div class="container mobile-nav">
+        <a class="mobile-nav-link active" href="#ofertas-sucursal">Ofertas</a>
+        <a class="mobile-nav-link" href="#productos">Productos</a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu(true)" aria-label="Abrir menú">☰</button>
+      </div>
+    </nav>
+    <div class="top-progress"><div class="container"><div class="progress-copy"><b id="progressText">Tu pedido Tigre: $0 / $80.000 mínimo</b><div class="bar"><i id="barFill"></i></div><span id="progressHint">Sumá productos para enviar tu pedido a confirmación.</span></div><button class="btn btn-red progress-cta" onclick="toggleDrawer(true)">Revisar pedido</button></div></div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu-overlay" aria-label="Menú móvil" onclick="if(event.target===this)toggleMobileMenu(false)">
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-head"><b>Menú</b><button class="x" onclick="toggleMobileMenu(false)" aria-label="Cerrar menú">×</button></div>
+      <div class="mobile-menu-links">
+        <a href="#inicio" onclick="toggleMobileMenu(false)">Inicio Tigre</a>
+        <a href="#ofertas-sucursal" onclick="toggleMobileMenu(false)">Ofertas</a>
+        <a href="#productos" onclick="toggleMobileMenu(false)">Productos</a>
+        <a href="#categorias-destacadas" onclick="toggleMobileMenu(false)">Categorías destacadas</a>
+        <a href="#como-funciona" onclick="toggleMobileMenu(false)">Cómo funciona</a>
+        <a href="#faq" onclick="toggleMobileMenu(false)">Preguntas frecuentes</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="inicio">
+    <section class="hero"><div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">🛒 Compra online y retirás en Tigre</span>
+        <h1>Tu compra mensual, con precios mayoristas</h1>
+        <p>Armá tu pedido como en un ecommerce. No pagás ahora: Yaguar confirma stock, reemplazos y total final antes de coordinar el retiro.</p>
+        <div class="hero-actions"><a class="btn btn-red" href="#productos">Empezar mi pedido</a><span class="hero-note">Pedido mínimo $80.000 · solo retiro en sucursal Tigre</span></div>
+        <div class="promise"><div><b>1. Elegís productos</b><span class="mini">Precio y mínimo visibles.</span></div><div><b>2. Enviás sin pagar</b><span class="mini">Pedido sujeto a confirmación.</span></div><div><b>3. Retirás en Tigre</b><span class="mini">La franja se confirma con tu pedido.</span></div></div>
+      </div>
+      <aside class="hero-panel"><div class="panel-title"><h2>Destacados de Tigre</h2><span class="badge">Solo retiro</span></div><div class="offer-grid"><article class="offer-card"><span class="badge top">Solo hoy</span><div class="emoji">🥩</div><b>Jamón cocido x kg</b><span class="old">$17.999</span><div class="price">$12.999</div></article><article class="offer-card"><span class="badge top">Oferta</span><div class="emoji">🧴</div><b>Limpieza del hogar</b><div class="price">Desde $2.679</div></article><article class="offer-card"><span class="badge top">Básicos</span><div class="emoji">🥫</div><b>Almacén rendidor</b><div class="price">Desde $899</div></article><article class="offer-card"><span class="badge top">Catálogo</span><div class="emoji">📄</div><b>Ofertas de sucursal</b><div class="price">Ver PDF</div></article></div></aside>
+    </div></section>
+
+    <section class="section"><div class="container info-strip"><div><h3>🔒 Transparencia de stock</h3><p class="mini">Desde el inicio se aclara que el pedido no se cobra online y queda sujeto a confirmación.</p></div><div><h3>📍 Retiro en Tigre</h3><p class="mini">Una sola sucursal para reducir dudas y ordenar la operación del piloto.</p></div><div><h3>📲 Ayuda por WhatsApp</h3><p class="mini">El usuario puede consultar antes de comprar o continuar una compra incompleta.</p></div><div><h3>✅ Total final confirmado</h3><p class="mini">Yaguar confirma faltantes, reemplazos y total antes de coordinar el retiro.</p></div></div></section>
+
+    <section id="ofertas-sucursal" class="section"><div class="container"><h2>Ofertas de la sucursal Tigre</h2><p class="sub">Un bloque específico para comunicar ofertas vigentes del piloto y sumar un acceso claro al catálogo digital.</p><div class="branch-offers"><article class="catalog-card"><span class="badge">Catálogo digital</span><h3>Ver catálogo de ofertas Tigre</h3><p>PDF visualizable en la web o descargable para revisar antes de armar el pedido.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-yellow" onclick="toast('Abriría el PDF del catálogo en la web')">Ver catálogo</button><button class="btn btn-white" onclick="toast('Descargaría el PDF de ofertas')">Descargar PDF</button></div></article><article class="offer-tile"><span class="badge top">Solo hoy</span><div class="img">🥩</div><h3>Jamón cocido Sadía x kg</h3><span class="old">$17.999</span><div class="price">$12.999</div><button class="add" onclick="jumpToProducts()">Comprar oferta</button></article><article class="offer-tile"><span class="badge top">Limpieza</span><div class="img">🧴</div><h3>Shampoo/acondicionador x 1L</h3><div class="price">$2.679</div><button class="add" onclick="jumpToProducts()">Comprar oferta</button></article><article class="offer-tile"><span class="badge top">Básico</span><div class="img">🌾</div><h3>Harina San Remo x 1 kg</h3><div class="price">$589</div><button class="add" onclick="jumpToProducts()">Comprar oferta</button></article></div></div></section>
+
+    <section id="productos" class="section"><div class="container"><h2>Productos pensados para llegar al mínimo</h2><p class="sub">Dos hileras de productos con mínimos claros, precio visible y agregado rápido al pedido.</p><div class="toolbar"><input id="filterText" oninput="renderProducts()" placeholder="Filtrar productos"><select id="filterCat" onchange="renderProducts()"><option value="all">Todas las categorías</option><option value="almacen">Almacén</option><option value="limpieza">Limpieza</option><option value="bebidas">Bebidas</option><option value="frescos">Frescos</option><option value="mascotas">Mascotas</option></select><select id="sortBy" onchange="renderProducts()"><option value="recommended">Recomendados</option><option value="priceAsc">Menor precio</option><option value="ticketDesc">Mayor aporte al mínimo</option></select></div><div id="productGrid" class="products"></div></div></section>
+
+    <section id="categorias-destacadas" class="section"><div class="container"><h2>Categorías destacadas</h2><p class="sub">Accesos directos al listado filtrado para que el usuario no tenga que armar la búsqueda desde cero.</p><div class="categories"><a class="cat" href="#productos" data-cat="almacen"><span>🥫</span>Almacén</a><a class="cat" href="#productos" data-cat="limpieza"><span>🧼</span>Limpieza</a><a class="cat" href="#productos" data-cat="bebidas"><span>🥤</span>Bebidas</a><a class="cat" href="#productos" data-cat="frescos"><span>🧀</span>Frescos</a></div></div></section>
+
+    <section id="como-funciona" class="section"><div class="container flow"><div class="flow-card"><h2 style="text-align:left">Cómo se confirma tu pedido</h2><p>El flujo debe sentirse simple, pero ser honesto con la operación: Yaguar confirma stock y recién después coordina el retiro.</p><div class="check-list"><div><span>1️⃣</span><p><b>Armás el pedido</b>Ves precios, mínimos y total estimado en todo momento.</p></div><div><span>2️⃣</span><p><b>Elegís qué hacer si falta algo</b>Consultarme por WhatsApp, aceptar reemplazo similar o eliminar faltantes.</p></div><div><span>3️⃣</span><p><b>Yaguar confirma</b>Un asesor confirma total final y la franja de retiro disponible.</p></div></div></div><div class="flow-card"><h2 style="text-align:left">Qué datos pedimos al final</h2><p class="mini">Para reducir fricción, no pedir cuenta completa antes de comprar. Primero carrito, después datos mínimos.</p><div class="summary-box"><b>Datos recomendados</b><p class="mini">Nombre, WhatsApp, email opcional, documento/CUIT para facturación y preferencia ante faltantes.</p></div><button class="btn btn-green" onclick="openWhatsApp()">Consultar por WhatsApp</button></div></div></section>
+
+    <section id="faq" class="section"><div class="container faq"><h2>Preguntas frecuentes visibles antes de enviar el pedido</h2><details open><summary><b>¿Por qué no pago online?</b></summary><p>Porque el stock final se confirma al preparar el pedido en Tigre. Así se evita cobrar productos que puedan faltar o requerir sustitución.</p></details><details><summary><b>¿Qué pasa si falta un producto?</b></summary><p>Antes de enviar el pedido elegís si querés que te consulten por WhatsApp, aceptar un reemplazo similar o eliminar el faltante.</p></details><details><summary><b>¿Puedo elegir horario exacto de retiro?</b></summary><p>No se promete un horario exacto desde la web. Yaguar confirma la fecha o franja disponible cuando valida el pedido.</p></details><details><summary><b>¿Tengo que ser comerciante?</b></summary><p>No. Esta landing está pensada para consumidor final con pedido mínimo y retiro en sucursal Tigre.</p></details></div></section>
+
+    <section class="section"><div class="container whatsapp-strip"><div><h2>¿Necesitás ayuda para armar tu pedido?</h2><p>Sumá productos desde la web o consultá por WhatsApp antes de enviarlo.</p></div><button class="btn btn-yellow" onclick="openWhatsApp()">Hablar por WhatsApp</button></div></section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-label="Carrito"><div class="drawer-head"><b>Tu pedido para Tigre</b><button class="x" onclick="toggleDrawer(false)">×</button></div><div class="drawer-body" id="drawerBody"></div><div class="drawer-foot"><div class="summary-box"><div style="display:flex;justify-content:space-between"><b>Total estimado</b><b id="drawerTotal">$0</b></div><p class="mini">No se cobra online. El total final queda sujeto a confirmación de stock y precio vigente.</p></div><button class="btn btn-red" style="width:100%" onclick="openCheckout()">Continuar sin pagar ahora</button></div></aside>
+
+  <div id="checkoutModal" class="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 style="margin:0">Enviar pedido a confirmar</h2><button class="x" onclick="closeCheckout()">×</button></div><p class="mini">No se cobra online. El pedido se envía para validar stock, total final y coordinar retiro.</p><form class="form-grid" onsubmit="event.preventDefault(); confirmOrder()"><div class="field"><label>Nombre y apellido</label><input required placeholder="Ej. Daniel Vega"></div><div class="field"><label>WhatsApp</label><input required placeholder="Ej. 11 5555 5555"></div><div class="field"><label>Email</label><input type="email" placeholder="mail@dominio.com"></div><div class="field"><label>Documento / CUIT</label><input placeholder="Para facturación"></div><div class="field"><label>Retiro</label><select><option>Que Yaguar me confirme la mejor franja disponible</option><option>Prefiero retirar por la mañana si hay disponibilidad</option><option>Prefiero retirar por la tarde si hay disponibilidad</option></select></div><div class="field"><label>Si falta un producto</label><select><option>Consultarme por WhatsApp</option><option>Acepto reemplazo similar de igual o menor precio</option><option>Eliminar faltante</option><option>Espero 48/72 hs si hace falta</option></select></div><div class="field full"><label>Comentario para el asesor</label><textarea rows="3" placeholder="Ej. No reemplazar productos de bebé. Prefiero marcas similares antes que esperar."></textarea></div><div class="summary-box full"><b>Resumen operativo</b><p class="mini">Pedido para retirar en Yaguar Tigre. Un asesor confirma stock, sustituciones, total final y franja de retiro.</p></div><button class="btn btn-red full">Enviar pedido</button></form></div></div>
+
+  <div id="leadModal" class="modal lead-modal" aria-label="Registro para ofertas de Tigre">
+    <div class="modal-card">
+      <button class="x lead-close" onclick="closeLead()" aria-label="Cerrar">×</button>
+      <div class="lead-head">
+        <h2>Recibí ofertas de Yaguar Tigre</h2>
+      </div>
+      <div class="lead-body">
+        <p>Dejá tu email o WhatsApp y te avisamos cuando haya nuevas ofertas de la sucursal.</p>
+        <form class="lead-actions" onsubmit="event.preventDefault(); closeLead(); toast('Contacto guardado para ofertas de Tigre')">
+          <input required placeholder="Email o WhatsApp">
+          <button class="btn btn-red">Recibir ofertas</button>
+        </form>
+        <button class="btn btn-white lead-skip" onclick="closeLead()">Seguir comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="whatsapp-float" onclick="openWhatsApp()" aria-label="Abrir WhatsApp">💬 WhatsApp</button>
+
+  <footer class="footer"><div class="container"><b>Mayorista Yaguar · Prototipo Home Tigre B2C</b><p>Landing enfocada en conversión: un CTA principal en hero, progreso de mínimo superior, ofertas de sucursal, catálogo digital, carrito sin pago online y transparencia operativa.</p></div></footer>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Mayorista Yaguar Tigre","areaServed":"Tigre, Buenos Aires, Argentina","description":"Compra online con retiro en sucursal Tigre y confirmación de pedido sin pago online."}</script>
+  <script>
+    const MINIMUM = 80000;
+    const products = [
+      {id:1,name:'Aceite girasol 1.5 L',cat:'almacen',emoji:'🛢️',price:4599,min:2,badge:'Básico'},
+      {id:2,name:'Arroz largo fino 1 kg',cat:'almacen',emoji:'🌾',price:1299,min:4,badge:'Rendidor'},
+      {id:3,name:'Fideos secos 500 g',cat:'almacen',emoji:'🍝',price:899,min:6,badge:'Pack familiar'},
+      {id:4,name:'Yerba mate 1 kg',cat:'almacen',emoji:'🧉',price:3299,min:2,badge:'Más elegido'},
+      {id:5,name:'Detergente lavavajilla 750 ml',cat:'limpieza',emoji:'🧴',price:999,min:3,badge:'Limpieza'},
+      {id:6,name:'Jabón líquido ropa 3 L',cat:'limpieza',emoji:'🧺',price:5689,min:1,badge:'Alto aporte'},
+      {id:7,name:'Gaseosa cola 2.25 L',cat:'bebidas',emoji:'🥤',price:1899,min:6,badge:'Promo x pack'},
+      {id:8,name:'Queso cremoso San Remo x kg',cat:'frescos',emoji:'🧀',price:6799,min:1,badge:'Fresco'}
+    ];
+    let cart = {};
+    const money = n => '$' + n.toLocaleString('es-AR');
+    function renderProducts(){
+      const q = (document.getElementById('filterText')?.value || '').toLowerCase();
+      const cat = document.getElementById('filterCat')?.value || 'all';
+      const sort = document.getElementById('sortBy')?.value || 'recommended';
+      let list = products.filter(p => (cat==='all'||p.cat===cat) && p.name.toLowerCase().includes(q));
+      if(sort==='priceAsc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='ticketDesc') list.sort((a,b)=>(b.price*b.min)-(a.price*a.min));
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = list.map(p=>`<article class="product" id="p${p.id}"><span class="badge top">${p.badge}</span><div class="img">${p.emoji}</div><div class="product-meta"><span class="mini">${p.cat.toUpperCase()}</span><span class="mini">Mín. ${p.min} unid.</span></div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="qty"><button onclick="stepQty(${p.id},-1)">−</button><b id="qty${p.id}">${cart[p.id]?.qty || p.min}</b><button onclick="stepQty(${p.id},1)">+</button></div><button class="add" onclick="addToCart(${p.id})">Agregar al pedido</button></article>`).join('') || '<p>No encontramos productos para ese filtro.</p>';
+    }
+    function stepQty(id,delta){const p=products.find(x=>x.id===id);const el=document.getElementById('qty'+id);el.textContent=Math.max(p.min,parseInt(el.textContent)+delta)}
+    function addToCart(id){const p=products.find(x=>x.id===id);const qty=parseInt(document.getElementById('qty'+id)?.textContent||p.min);cart[id]={...p,qty};updateCart();toast(`${p.name} agregado al pedido`)}
+    function total(){return Object.values(cart).reduce((a,p)=>a+p.price*p.qty,0)}
+    function updateCart(){const t=total();const count=Object.values(cart).reduce((a,p)=>a+p.qty,0);const pct=Math.min(100,Math.round(t/MINIMUM*100));document.getElementById('cartCount').textContent=count;document.getElementById('barFill').style.width=pct+'%';document.getElementById('progressText').textContent=`Tu pedido Tigre: ${money(t)} / ${money(MINIMUM)} mínimo`;document.getElementById('progressHint').textContent=t>=MINIMUM?'Ya podés enviar el pedido para confirmación.':`Te faltan ${money(MINIMUM-t)} para llegar al mínimo.`;document.getElementById('drawerTotal').textContent=money(t);renderDrawer()}
+    function renderDrawer(){const box=document.getElementById('drawerBody');const items=Object.values(cart);box.innerHTML=items.length?items.map(p=>`<div class="line-item"><div><b>${p.emoji} ${p.name}</b><p class="mini">${p.qty} unid. x ${money(p.price)} · mínimo ${p.min}</p></div><div><b>${money(p.qty*p.price)}</b><br><button class="mini" onclick="removeItem(${p.id})">Quitar</button></div></div>`).join(''):'<p>Tu pedido está vacío. Sumá productos para llegar al mínimo.</p>'}
+    function removeItem(id){delete cart[id];updateCart();toast('Producto quitado')}
+    function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open)}
+    function openCheckout(){if(total()<MINIMUM){toast(`Todavía faltan ${money(MINIMUM-total())} para llegar al mínimo`);return}document.getElementById('checkoutModal').classList.add('open');toggleDrawer(false)}
+    function closeCheckout(){document.getElementById('checkoutModal').classList.remove('open')}
+    function confirmOrder(){closeCheckout();cart={};updateCart();toast('Pedido enviado. Yaguar confirmaría stock, total y retiro.')}
+    function toast(text){const t=document.createElement('div');t.className='toast';t.textContent=text;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+    function applySearch(){document.getElementById('filterText').value=document.getElementById('search').value;location.hash='productos';renderProducts()}
+    function openWhatsApp(){toast('Abriría WhatsApp con mensaje precargado para Yaguar Tigre')}
+    function jumpToProducts(){location.hash='productos';toast('Te llevamos al listado para agregar la oferta al pedido')}
+    function toggleMobileMenu(open){document.getElementById('mobileMenu').classList.toggle('open',open);document.body.style.overflow=open?'hidden':''}
+    function closeLead(){document.getElementById('leadModal').classList.remove('open');localStorage.setItem('leadYaguarTigreSimpleClosed','1')}
+    document.querySelectorAll('.cat').forEach(a=>a.addEventListener('click',()=>{document.getElementById('filterCat').value=a.dataset.cat;setTimeout(renderProducts,20)}));
+    renderProducts();updateCart();setTimeout(()=>{if(!localStorage.getItem('leadYaguarTigreSimpleClosed')) document.getElementById('leadModal').classList.add('open')},900);
+  </script>
+</body>
+</html>
